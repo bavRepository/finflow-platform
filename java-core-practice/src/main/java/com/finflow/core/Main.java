@@ -1,7 +1,8 @@
 package com.finflow.core;
 
+import com.finflow.core.repository.AccountRepository;
+
 import java.math.BigDecimal;
-import java.util.Objects;
 
 public class Main {
     public static void main(String[] args) {
@@ -30,6 +31,21 @@ public class Main {
         } else {
             System.out.println("Ошибка: Валюты счетов не совпадают!");
         }
+
+        // --- Тестируем Repository ---
+        System.out.println("\n--- Тестируем Repository ---");
+        var repository = new AccountRepository();
+
+        // Сохраняем счета
+        repository.save(acc1);
+        repository.save(acc2);
+
+        // Ищем по ID
+        System.out.println("Найден счет ID 1: " + repository.findById(1L));
+        System.out.println("Счет ID 99 (не существует): " + repository.findById(99L));
+
+        // Выводим все счета
+        System.out.println("Все счета: " + repository.findAll());
 
     }
 }
