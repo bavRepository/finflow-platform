@@ -39,6 +39,7 @@ public class Main {
         // Сохраняем счета
         repository.save(acc1);
         repository.save(acc2);
+        repository.save(acc3);
 
         // Ищем по ID
         System.out.println("Найден счет ID 1: " + repository.findById(1L));
@@ -47,5 +48,8 @@ public class Main {
         // Выводим все счета
         System.out.println("Все счета: " + repository.findAll());
 
+        // Удаляем счет и выводим после удаления
+        repository.deleteById(1L);
+        System.out.println("После удаления счета 1: " + repository.findAll());
     }
 }
