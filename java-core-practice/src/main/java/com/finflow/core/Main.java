@@ -51,5 +51,16 @@ public class Main {
         // Удаляем счет и выводим после удаления
         repository.deleteById(1L);
         System.out.println("После удаления счета 1: " + repository.findAll());
+
+
+    }
+
+    public static String processTransaction(Object obj) {
+        return switch (obj) {
+            case Account a -> "Account detected " + a.ownerName();
+            case Currency c -> "Currency detected " + c.getSymbol();
+            case null -> "Transaction is Null";
+            default -> "Unknown transaction type " + obj.getClass().getSimpleName();
+        };
     }
 }
