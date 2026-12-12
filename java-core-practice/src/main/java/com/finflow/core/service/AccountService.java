@@ -1,7 +1,6 @@
 package com.finflow.core.service;
 
 import com.finflow.core.Account;
-import com.finflow.core.Currency;
 import com.finflow.core.exception.CurrencyMismatchException;
 import com.finflow.core.exception.InsufficientFundsException;
 import com.finflow.core.repository.AccountRepository;
@@ -20,9 +19,7 @@ public class AccountService {
             throw new InsufficientFundsException("Insufficient funds to complete the transfer");
         }
 
-        Account acc4 = new Account(4L, "Pih", from.balance().subtract(amount), Currency.EUR);
-        Account acc5 = new Account(5L, "George", from.balance().add(amount), Currency.EUR);
-        repository.save(acc4);
-        repository.save(acc5);
+        repository.save(new Account(from.id(), from.ownerName(), from.balance().subtract(amount), from.currency()));
+        repository.save(new Account(to.id(), to.ownerName(), to.balance().add(amount), to.currency()));
     }
 }
